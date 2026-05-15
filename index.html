@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Balqis 🎂</title>
+
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:"Segoe UI", Arial, sans-serif;
+      min-height:100vh;
+      background:radial-gradient(circle at top,#fff,#ffd6e8,#ffc0dc);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:540px;
+      max-height:88vh;
+      overflow-y:auto;
+      background:rgba(255,255,255,0.94);
+      border-radius:30px;
+      padding:35px 28px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+      box-shadow:0 20px 50px rgba(255,76,140,0.25);
+      animation:pop 1s ease;
+      border:2px solid rgba(255,255,255,0.7);
+    }
+
+    .badge{
+      display:inline-block;
+      background:#ffe4f0;
+      color:#ff3f91;
+      padding:8px 16px;
+      border-radius:30px;
+      font-size:14px;
+      margin-bottom:18px;
+      font-weight:600;
+    }
+
+    .profile-img{
+      width:120px;
+      height:120px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid #ffe4f0;
+      box-shadow:0 10px 25px rgba(255,63,145,0.25);
+      margin-bottom:18px;
+    }
+
+    h1{
+      color:#ff3f91;
+      font-size:35px;
+      margin-bottom:12px;
+    }
+
+    .date{
+      color:#ff3f91;
+      font-size:14px;
+      margin-bottom:15px;
+      font-weight:bold;
+    }
+
+    .countdown{
+      background:#fff0f7;
+      color:#ff3f91;
+      padding:12px;
+      border-radius:18px;
+      margin-bottom:18px;
+      font-weight:bold;
+      line-height:1.6;
+    }
+
+    .subtitle{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    button{
+      background:linear-gradient(135deg,#ff3f91,#ff7eb6);
+      color:white;
+      border:none;
+      padding:14px 24px;
+      border-radius:30px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:bold;
+      transition:0.3s;
+      margin:6px;
+      box-shadow:0 8px 20px rgba(255,63,145,0.35);
+    }
+
+    button:hover{ transform:scale(1.05); }
+
+    .locked-popup,
+    .gift-popup,
+    .message{
+      display:none;
+      margin-top:25px;
+      animation:fade 0.8s ease;
+    }
+
+    .locked-popup{
+      background:#fff0f7;
+      color:#ff3f91;
+      padding:18px;
+      border-radius:18px;
+      font-weight:bold;
+      line-height:1.6;
+    }
+
+    .gift-popup{
+      background:#fff0f7;
+      padding:18px;
+      border-radius:18px;
+      color:#333;
+      line-height:1.7;
+    }
+
+    .gift-img{
+      width:100%;
+      max-width:320px;
+      border-radius:20px;
+      margin:15px 0;
+      box-shadow:0 10px 25px rgba(255,63,145,0.25);
+    }
+
+    .message{
+      text-align:left;
+      line-height:1.9;
+      color:#333;
+      font-size:16px;
+    }
+
+    .message p{ margin-bottom:18px; }
+
+    .quote{
+      background:#fff0f7;
+      border-left:5px solid #ff3f91;
+      padding:16px;
+      border-radius:15px;
+      margin:20px 0;
+      color:#555;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:28px;
+      color:#ff3f91;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      animation:float 6s linear infinite;
+      opacity:0.75;
+      z-index:1;
+    }
+
+    .confetti{
+      position:absolute;
+      top:-10px;
+      animation:fall 3s linear forwards;
+      z-index:5;
+      font-size:20px;
+    }
+
+    @keyframes pop{
+      from{ opacity:0; transform:scale(0.9) translateY(20px); }
+      to{ opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    @keyframes fade{
+      from{ opacity:0; transform:translateY(15px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    @keyframes float{
+      0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform:translateY(-110vh) rotate(360deg); opacity:0; }
+    }
+
+    @keyframes fall{
+      to{ transform:translateY(110vh) rotate(360deg); opacity:0; }
+    }
+
+    @media(max-width:600px){
+      h1{ font-size:28px; }
+      .card{ padding:28px 22px; }
+      .profile-img{ width:100px; height:100px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <div class="badge">Special Birthday Page For Balqis 💗</div>
+
+    <img src="balqis.jpg" class="profile-img" alt="Balqis">
+
+    <h1>Happy Befday Budak Kecik 🥳</h1>
+
+    <div class="date">20 May 2026 ✨</div>
+
+    <div id="countdown" class="countdown"></div>
+
+    <p class="subtitle">
+      Aku ada buat benda simple sikit untuk birthday kau 😔<br>
+      Jangan gelak sudah HAHAHA
+    </p>
+
+    <button onclick="openMessage()">Open Message 💌</button>
+    <button onclick="toggleMusic()" id="musicBtn">Play Lagu 🎵</button>
+    <button onclick="openGift()">Birthday Gift 🎁</button>
+
+    <audio id="bgMusic" loop>
+      <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="locked-popup" id="lockedPopup">
+      WERKKK belum masuk 20/5/2026 hari jadi kamu lagi 🤪
+    </div>
+
+    <div class="gift-popup" id="giftPopup">
+      <h3>Gambar gift yang aku plan nak bagi 🎁</h3>
+      <img src="gift.jpg" class="gift-img" alt="Birthday Gift">
+      <p>
+        Okay x hadiah ni? Saya nak alamat rumah kamu nak bagi hadiah.
+        Kalau nak hadiah lain bagitau tau HAHAHA 😊
+      </p>
+    </div>
+
+    <div class="message" id="message">
+      <p>First of all, happy birthday we 😊</p>
+
+      <p>
+        Semoga kau dipermudahkan segala urusan,
+        sihat ii selalu, dimurahkan rezeki
+        dan sentiasa bahagia.
+      </p>
+
+      <p>
+        Aku harap kau kurang stress ii dah
+        and semoga semua benda baik datang
+        dekat hidup kau ❤️
+      </p>
+
+      <div class="quote">
+        Aku cuma nak kau tau yang aku betul ii
+        hargai kau sebagai seseorang yang penting
+        dalam hidup aku 😊
+      </div>
+
+      <p>
+        Thanks sebab still ada dan still layan aku
+        sampai sekarang.
+      </p>
+
+      <p>
+        Jujur aku happy gile bila kite chat balik.
+      </p>
+
+      <p>
+        Aku tau aku kadang overthink
+        dan banyak fikir benda bukan ii 😂
+        Tapi aku tengah cuba kurangkan semua tu.
+      </p>
+
+      <p>
+        And jangan risau,
+        aku dah janji dekat diri sendiri
+        untuk kurang nekan ii budak kecik ni dah 😔✋
+      </p>
+
+      <p>
+        Lastly, happy birthday again Balqis.
+        Semoga kau selalu bahagia,
+        sihat, kuat dan jumpa benda-benda baik
+        dalam hidup kau 💗
+      </p>
+
+      <div class="footer">— Nazrul</div>
+    </div>
+  </div>
+
+  <script>
+    /* 
+      TEST MODE:
+      true  = message boleh buka sekarang untuk test
+      false = message lock sampai 20 May 2026 12:00 AM
+    */
+    const testMode = false;
+
+    const targetDate = new Date("May 20, 2026 00:00:00").getTime();
+
+    setInterval(function(){
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if(distance < 0){
+        document.getElementById("countdown").innerHTML =
+          "HAPPY BIRTHDAY BALQIS 🥳🎂";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        "Birthday Dalam<br>" +
+        days + " Hari " + hours + " Jam " + minutes + " Minit " + seconds + " Saat 💗";
+    }, 1000);
+
+    function openMessage(){
+      const now = new Date().getTime();
+      const message = document.getElementById("message");
+      const locked = document.getElementById("lockedPopup");
+
+      document.getElementById("giftPopup").style.display = "none";
+
+      if(now < targetDate && testMode === false){
+        locked.style.display = "block";
+        message.style.display = "none";
+
+        setTimeout(() => {
+          locked.scrollIntoView({ behavior:"smooth", block:"center" });
+        }, 200);
+
+        return;
+      }
+
+      locked.style.display = "none";
+      message.style.display = "block";
+      createConfetti();
+
+      setTimeout(() => {
+        message.scrollIntoView({ behavior:"smooth", block:"start" });
+      }, 250);
+    }
+
+    function openGift(){
+  const now = new Date().getTime();
+  const gift = document.getElementById("giftPopup");
+  const locked = document.getElementById("lockedPopup");
+
+  document.getElementById("message").style.display = "none";
+
+  if(now < targetDate && testMode === false){
+    locked.style.display = "block";
+    gift.style.display = "none";
+
+    setTimeout(() => {
+      locked.scrollIntoView({ behavior:"smooth", block:"center" });
+    }, 200);
+
+    return;
+  }
+
+  locked.style.display = "none";
+  gift.style.display = "block";
+  createConfetti();
+
+  setTimeout(() => {
+    gift.scrollIntoView({ behavior:"smooth", block:"center" });
+  }, 250);
+}
+
+    function toggleMusic(){
+      const music = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+
+      if(music.paused){
+        music.play();
+        btn.innerHTML = "Pause Lagu ⏸️";
+      } else {
+        music.pause();
+        btn.innerHTML = "Play Lagu 🎵";
+      }
+    }
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 14) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    function createConfetti(){
+      const emojis = ["🎉","🥳","💗","✨","🎂"];
+
+      for(let i=0; i<12; i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3500);
+      }
+    }
+
+    setInterval(createHeart, 550);
+  </script>
+
+</body>
+</html>
